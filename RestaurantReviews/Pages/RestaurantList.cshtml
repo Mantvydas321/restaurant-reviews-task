@@ -1,0 +1,41 @@
+﻿@page "/"
+@model RestaurantReviews.Pages.RestaurantListModel
+@{
+}
+<div class="row">
+	<div class="col">
+		<h3>Restaurants</h3>
+	</div>
+	<div class="col-2">
+		<a class="btn btn-primary" href="/new" role="button">New restaurant</a>
+	</div>
+</div>
+
+@foreach (var restaurants in Model.RestaurantEntities)
+{
+	<a class="restaurantLink" href="/restaurant/@restaurants.Id">
+	<div class="border border-dark m-2 p-2">
+
+		<div class=" container">
+			<div class="row">
+				<div class="col">
+					<h3>@restaurants.Name</h3>
+					<p>&#128205;@restaurants.Address1 @restaurants.Address2 @restaurants.ZipCode @restaurants.City</p>
+					@if(restaurants.Website != null)
+					{
+						<p>&#127760;@restaurants.Website</p>
+					}
+					@if(restaurants.Phone != null)
+					{
+						<p>&#128222;@restaurants.Phone</p>
+					}
+					<p><b>Average Rating</b>: @restaurants.AverageScore</p>
+				</div>
+				<div class="col">
+					<div class="image"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+	</a>
+}

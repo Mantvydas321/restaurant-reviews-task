@@ -1,3 +1,7 @@
+using Microsoft.EntityFrameworkCore;
+using RestaurantReviews.DataBase;
+using RestaurantReviews.Services;
+
 namespace RestaurantReviews
 {
 	public class Program
@@ -6,20 +10,30 @@ namespace RestaurantReviews
 		{
 			var builder = WebApplication.CreateBuilder(args);
 
+			builder.Services.AddDbContext<DatabaseContext>(options =>
+				options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
+			);
+
 			// Add services to the container.
 			builder.Services.AddRazorPages();
+			builder.Services.AddTransient<IRestaurantServices, RestaurantServices>();
+			builder.Services.AddTransient<IReviewServices, ReviewService>();
 
 			var app = builder.Build();
+
+			// Create and migrate database
+			using (var serviceScope = app.Services.CreateScope())
+			{
+				var context = serviceScope.ServiceProvider.GetRequiredService<DatabaseContext>();
+				context.Database.Migrate();
+			}
 
 			// Configure the HTTP request pipeline.
 			if (!app.Environment.IsDevelopment())
 			{
 				app.UseExceptionHandler("/Error");
-				// The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-				app.UseHsts();
 			}
 
-			app.UseHttpsRedirection();
 			app.UseStaticFiles();
 
 			app.UseRouting();

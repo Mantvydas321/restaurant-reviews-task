@@ -1,0 +1,91 @@
+﻿@page "/restaurant/{id}"
+@model RestaurantReviews.Pages.RestaurantModel
+@{
+}
+@if (Model.Restaurant != null)
+{
+	<div class="border border-dark m-2 p-2">
+
+		<div class=" container">
+			<div class="row">
+				<div class="col">
+					<h3>@Model.Restaurant.Name</h3>
+					<p>&#128205;@Model.Restaurant.Address1 @Model.Restaurant.Address2 @Model.Restaurant.ZipCode @Model.Restaurant.City</p>
+					@if (Model.Restaurant.Website != null)
+					{
+						<p>&#127760;@Model.Restaurant.Website</p>
+					}
+					@if (Model.Restaurant.Phone != null)
+					{
+						<p>&#128222;@Model.Restaurant.Phone</p>
+					}
+					<p><b>Average Rating</b>: @Model.Restaurant.AverageScore</p>
+				</div>
+				<div class="col">
+					<div class="image"></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<hr style="border:thick">
+
+	@foreach (var feedback in Model.Restaurant.Reviews)
+	{
+		<div class="border border-dark m-2 p-2">
+			<div class="row">
+				<p>@feedback.Message</p>
+				<div class="col">
+					<p><b>Rating:</b> @feedback.Review</p>
+				</div>
+				<div class="col-1">
+					<p><b>@feedback.Name</b></p>
+				</div>
+			</div>
+		</div>
+	}
+
+	<form method="post">
+		<div class="border border-dark m-2 p-2">
+			<div class="container">
+				<div class="row">
+					<div class="col">
+						<p><b>Add review</b></p>
+					</div>
+				</div>
+				<div class="row">
+					<div class="form-floating col">
+						<textarea class="form-control" placeholder="Message" id="floatingTextarea2" name="message"></textarea>
+						<label for="floatingTextarea2">Message</label>
+					</div>
+				</div>
+				<div class="row mb-3 mt-3">
+					<label class="col-1 col-form-label">Rating</label>
+					<div class="col-3">
+						<select class="form-select" aria-label="Default select example" name="rating">
+							<option value="1">1</option>
+							<option value="2">2</option>
+							<option value="3">3</option>
+							<option value="4">4</option>
+							<option value="5">5</option>
+							<option value="6">6</option>
+							<option value="7">7</option>
+							<option value="8">8</option>
+							<option value="9">9</option>
+							<option value="10">10</option>
+						</select>
+					</div>
+
+					<label class="col-1 col-form-label">Name</label>
+					<div class="col-3 me-auto">
+						<input type="text" class="form-control" name="name">
+					</div>
+					<div class="col-auto">
+						<button type="submit" class="btn btn-primary">Submit</button>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</form>
+}
