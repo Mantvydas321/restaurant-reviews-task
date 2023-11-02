@@ -22,7 +22,7 @@ public class RestaurantServices : IRestaurantServices
 		return restaurant;
 	}
 
-	public void Create(string name, string website, string phone, string address1, string address2, string zipcode, string city)
+	public void Create(string name, string website, string phone, string address1, string address2, string zipcode, string city, byte[]? image)
 	{
 		RestaurantEntity entity = new RestaurantEntity();
 		entity.Name = name;
@@ -32,6 +32,7 @@ public class RestaurantServices : IRestaurantServices
 		entity.Address2 = address2;
 		entity.ZipCode = zipcode;
 		entity.City = city;
+		entity.Image = image;
 		_context.Restaurants.Add(entity);
 		_context.SaveChanges();
 	}

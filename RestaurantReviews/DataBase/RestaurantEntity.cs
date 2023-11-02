@@ -12,5 +12,6 @@
 		public string? City { get; set; }
 		public List<ReviewEntity> Reviews { get; set; } = new List<ReviewEntity>();
 		public double AverageScore { get; set; } = 0.0;
+		public byte[]? Image { get; set; }
 	}
 }

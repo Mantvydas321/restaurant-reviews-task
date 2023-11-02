@@ -21,9 +21,12 @@
 					}
 					<p><b>Average Rating</b>: @Model.Restaurant.AverageScore</p>
 				</div>
-				<div class="col">
-					<div class="image"></div>
-				</div>
+				@if (Model.Restaurant.Image != null)
+				{
+					<div class="col">
+						<img class="image" src="/image/@Model.Id" />
+					</div>
+				}
 			</div>
 		</div>
 	</div>

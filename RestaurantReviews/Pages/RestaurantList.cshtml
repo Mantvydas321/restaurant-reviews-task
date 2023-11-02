@@ -14,28 +14,31 @@
 @foreach (var restaurants in Model.RestaurantEntities)
 {
 	<a class="restaurantLink" href="/restaurant/@restaurants.Id">
-	<div class="border border-dark m-2 p-2">
+		<div class="border border-dark m-2 p-2">
 
-		<div class=" container">
-			<div class="row">
-				<div class="col">
-					<h3>@restaurants.Name</h3>
-					<p>&#128205;@restaurants.Address1 @restaurants.Address2 @restaurants.ZipCode @restaurants.City</p>
-					@if(restaurants.Website != null)
+			<div class=" container">
+				<div class="row">
+					<div class="col">
+						<h3>@restaurants.Name</h3>
+						<p>&#128205;@restaurants.Address1 @restaurants.Address2 @restaurants.ZipCode @restaurants.City</p>
+						@if (restaurants.Website != null)
+						{
+							<p>&#127760;@restaurants.Website</p>
+						}
+						@if (restaurants.Phone != null)
+						{
+							<p>&#128222;@restaurants.Phone</p>
+						}
+						<p><b>Average Rating</b>: @restaurants.AverageScore</p>
+					</div>
+					@if (restaurants.Image != null)
 					{
-						<p>&#127760;@restaurants.Website</p>
+						<div class="col">
+							<img class="image" src="/image/@restaurants.Id" />
+						</div>
 					}
-					@if(restaurants.Phone != null)
-					{
-						<p>&#128222;@restaurants.Phone</p>
-					}
-					<p><b>Average Rating</b>: @restaurants.AverageScore</p>
-				</div>
-				<div class="col">
-					<div class="image"></div>
 				</div>
 			</div>
 		</div>
-	</div>
 	</a>
 }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using RestaurantReviews.Services;
 using System.ComponentModel.DataAnnotations;
+using System.IO;
 
 namespace RestaurantReviews.Pages
 {
@@ -52,7 +53,9 @@ namespace RestaurantReviews.Pages
 		[MaxLength(100)]
 		public string City { get; set; }
 
-		public void OnPost()
+		[BindProperty]
+		public IFormFile Image { get; set; }
+		public async Task OnPost()
 		{
 			if (!ModelState.IsValid)
 			{
@@ -66,7 +69,14 @@ namespace RestaurantReviews.Pages
 				}
 				return;
 			}
-			_restaurantServices.Create(Name, Website, Phone, Address1, Address2, ZipCode, City);
+			byte[]? imageData = null;
+			if (Image != null)
+			{
+				MemoryStream stream = new MemoryStream();
+				await Image.CopyToAsync(stream);
+				imageData = stream.ToArray();
+			}
+			_restaurantServices.Create(Name, Website, Phone, Address1, Address2, ZipCode, City, imageData);
 		}
     }
 }

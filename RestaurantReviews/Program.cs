@@ -15,6 +15,7 @@ namespace RestaurantReviews
 			);
 
 			// Add services to the container.
+			builder.Services.AddControllers();
 			builder.Services.AddRazorPages();
 			builder.Services.AddTransient<IRestaurantServices, RestaurantServices>();
 			builder.Services.AddTransient<IReviewServices, ReviewService>();
@@ -39,6 +40,8 @@ namespace RestaurantReviews
 			app.UseRouting();
 
 			app.UseAuthorization();
+
+			app.MapControllers();
 
 			app.MapRazorPages();
 
